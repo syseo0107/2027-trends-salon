@@ -1,17 +1,17 @@
 // 사전 안내 페이지 — 슬라이드와 같은 데이터(slides.js, salon.js)로 만듭니다.
 import { KEYWORDS, SOURCES } from './slides.js';
 import { OPENING, SUGO, CLOSING } from './salon.js';
+import { getAns, nickBox, bindAnswers } from './answers.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const ul = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 const find = (arr, kicker) => arr.find((s) => (s.kicker || '').includes(kicker));
 
-/* 이 페이지에서 적은 답은 같은 사이트의 실시간 참석자 화면에서도 그대로 보입니다 */
-const ANS = 'tk27:ans:';
+/* 디스코드 닉네임을 입력하면 서버에 저장되고, 살롱 당일 QR 화면에서 같은 닉네임으로 이어 씁니다 */
 const fields = (list) => `<div class="fields">${list
-  .map((f) => `<label class="fld"><span>${f.label}</span><textarea data-ans="${f.id}" rows="2" placeholder="${esc(f.ph || '')}">${esc(localStorage.getItem(ANS + f.id) || '')}</textarea></label>`)
-  .join('')}<p class="fld-note">적은 답은 이 기기의 브라우저에만 저장되고, 살롱 당일 같은 기기로 QR에 접속하면 그대로 이어서 볼 수 있어요.</p></div>`;
+  .map((f) => `<label class="fld"><span>${f.label}</span><textarea data-ans="${f.id}" rows="2" placeholder="${esc(f.ph || '')}">${esc(getAns(f.id))}</textarea></label>`)
+  .join('')}</div>`;
 
 const agenda = OPENING[0];
 const retro = find(OPENING, '회고');
@@ -147,14 +147,16 @@ const sections = [
     html: `
       <h2><small>06</small>미리 생각해 오기 <span class="opt">선택</span></h2>
       <p class="lede">당일에도 적는 시간이 있으니 부담 갖지 마세요. 미리 떠올려 두면 이야기가 훨씬 풍성해집니다.</p>
+      ${nickBox()}
       <h3>2026 회고</h3>
       ${fields(retro.audience.fields)}
       <h3>면접 · 자소서용 키워드 고르기</h3>
       <p>${interview.items.map((c) => `<b>${c.h}</b> ${c.d}`).join(' → ')}</p>
       ${ul(interview.audience.bullets)}
-      ${fields(interview.audience.fields.slice(0, 2))}
+      ${fields(interview.audience.fields)}
       <h3>2027 로드맵 미리 보기</h3>
-      <ol class="flow mini">${roadmap.items.map((c) => `<li><em>${c.tag}</em><strong>${c.h}</strong><span>${c.d}</span></li>`).join('')}</ol>`,
+      <ol class="flow mini">${roadmap.items.map((c) => `<li><em>${c.tag}</em><strong>${c.h}</strong><span>${c.d}</span></li>`).join('')}</ol>
+      ${fields(roadmap.audience.fields)}`,
   },
   {
     id: 'more', nav: '더 읽을거리',
@@ -172,10 +174,7 @@ const sections = [
 $('doc').innerHTML = sections.map((s) => `<section id="${s.id}" class="sec">${s.html}</section>`).join('');
 $('toc').innerHTML = `<strong>2027 살롱 사전 안내</strong>${sections.map((s) => `<a href="#${s.id}">${s.nav}</a>`).join('')}`;
 
-document.addEventListener('input', (e) => {
-  const t = e.target.closest('[data-ans]');
-  if (t) localStorage.setItem(ANS + t.dataset.ans, t.value);
-});
+bindAnswers(document.body);
 
 // 현재 읽는 섹션을 목차에 표시
 const links = [...$('toc').querySelectorAll('a')];

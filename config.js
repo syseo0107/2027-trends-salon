@@ -14,6 +14,10 @@ export const CONFIG = {
   room: 'tk27-alpha-q7m4x2',
   ntfyServer: 'https://ntfy.sh',
   firebase: null,
+  // 답변 저장소 (디스코드 닉네임으로 이어 쓰기). 둘 다 비어 있으면 이 기기에만 저장합니다.
+  //   firebaseURL: Firebase Realtime Database 주소 (예: 'https://xxx-default-rtdb.asia-southeast1.firebasedatabase.app')
+  //   jsonblobIndex: jsonblob.com 색인 blob id
+  answers: { firebaseURL: '', jsonblobIndex: '' },
   // firebase: {
   //   apiKey: '...',
   //   authDomain: '...firebaseapp.com',

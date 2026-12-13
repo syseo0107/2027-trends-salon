@@ -1,5 +1,6 @@
 import { SLIDES, KEYWORDS, SOURCES } from './slides.js';
 import { subscribe } from './sync.js';
+import { getAns, nickBox, bindAnswers } from './answers.js';
 
 const LAST = SLIDES.length - 1;
 const $ = (id) => document.getElementById(id);
@@ -10,14 +11,12 @@ let follow = true;
 
 const titleOf = (s) => (s.ko || s.title || s.quote || '').replace(/\n/g, ' ');
 
-/* ───────── 답변 저장 (이 기기에만) ───────── */
-const ANS = 'tk27:ans:';
+/* ───────── 답변 (answers.js: 이 기기 + 디스코드 닉네임으로 서버 저장) ───────── */
 const ALL_FIELDS = SLIDES.flatMap((s) => s.audience?.fields || []);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const getAns = (id) => localStorage.getItem(ANS + id) || '';
 
 function fieldsHtml(fields) {
-  return `<section class="blk fields"><h3>내 답 적기 <small>이 휴대폰에만 저장돼요</small></h3>${fields
+  return `<section class="blk fields"><h3>내 답 적기</h3>${nickBox()}${fields
     .map((f) => `<label class="fld"><span>${f.label}</span><textarea data-ans="${f.id}" rows="2" placeholder="${esc(f.ph || '')}">${esc(getAns(f.id))}</textarea></label>`)
     .join('')}</section>`;
 }
@@ -157,10 +156,7 @@ $('page').addEventListener('click', async (e) => {
     setTimeout(() => (c.textContent = '내 답변 모아 복사'), 2500);
   }
 });
-$('page').addEventListener('input', (e) => {
-  const t = e.target.closest('[data-ans]');
-  if (t) localStorage.setItem(ANS + t.dataset.ans, t.value);
-});
+bindAnswers($('page'));
 // 답을 적는 중에는 발표 화면이 넘어가도 바로 이동하지 않고, 입력을 마치면 따라갑니다
 let pending = false;
 const typing = () => document.activeElement?.matches?.('textarea[data-ans]');
