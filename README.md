@@ -1,4 +1,10 @@
-# 트렌드 코리아 2027 · ALPHA SHEEP 발표 슬라이드
+# [신년특집] 2027 트렌드 인사이트 & 회고 살롱
+
+《트렌드 코리아 2027》 × 《시대예보: 수고인류의 시간》
+
+- 사전 안내: https://syseo0107.github.io/2027-trends-salon/prep.html
+- 참석자(QR): https://syseo0107.github.io/2027-trends-salon/
+- 발표자: https://syseo0107.github.io/2027-trends-salon/host.html
 
 발표자가 슬라이드를 넘기면, QR로 들어온 참석자의 휴대폰 화면도 같은 키워드의 요약·사례·질문·링크로 따라 넘어갑니다.
 
@@ -6,6 +12,7 @@
 |---|---|---|
 | 참석자 | `index.html` (사이트 첫 화면) | 휴대폰용. QR이 이 주소를 가리킵니다 |
 | 발표자 | `host.html` | 프로젝터용 16:9 슬라이드 |
+| 사전 안내 | `prep.html` | 참석 전에 읽는 요약·발제문·미리 생각해 오기 |
 
 ## 발표자 단축키
 
@@ -23,7 +30,8 @@
 
 ## 파일
 
-- `slides.js` — 슬라이드 내용 (발표자·참석자 공용). 문구 수정은 여기서
+- `slides.js` — 트렌드 코리아 슬라이드와 전체 순서 (발표자·참석자·사전 안내 공용)
+- `salon.js` — 회고 · 수고인류 · 두 책 연결 · 로드맵 슬라이드
 - `config.js` — 동기화 설정 (room 이름, Firebase)
 - `host.html / host.js / host.css` — 발표자 화면
 - `index.html / audience.js / audience.css` — 참석자 화면
