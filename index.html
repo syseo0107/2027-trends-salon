@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f0e8" />
+  <title>트렌드 코리아 2027 · ALPHA SHEEP</title>
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="audience.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><b>ALPHA SHEEP</b><span id="counter">1 / 1</span></div>
+    <label class="follow">
+      <span id="followLabel">따라가기</span>
+      <input type="checkbox" id="follow" checked />
+      <i aria-hidden="true"></i>
+    </label>
+  </header>
+
+  <div class="banner" id="banner" hidden>
+    <span id="bannerText"></span>
+    <button type="button" id="catchUp">따라가기</button>
+  </div>
+  <div class="status" id="status">발표자와 연결 중…</div>
+
+  <main class="page" id="page" aria-live="polite"></main>
+
+  <nav class="bottom">
+    <button type="button" id="prev">← 이전</button>
+    <button type="button" id="toc">목차</button>
+    <button type="button" id="next">다음 →</button>
+  </nav>
+
+  <dialog class="sheet" id="sheet">
+    <div class="sheet-head"><strong>목차</strong><button type="button" id="sheetClose" aria-label="닫기">✕</button></div>
+    <ol id="tocList"></ol>
+  </dialog>
+
+  <script type="module" src="audience.js"></script>
+</body>
+</html>
