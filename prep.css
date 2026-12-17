@@ -155,3 +155,11 @@ blockquote { font-size: 19px; font-weight: 800; border-left: 4px solid var(--acc
 .nickbox.on small { flex-basis: 100%; margin-top: 0; }
 .nickbox small[data-state="ok"] { color: #1f8a4c; }
 .nickbox small[data-state="bad"] { color: var(--accent); }
+
+/* 디스코드 로그인 */
+.nick-lead { display: block; font-weight: 650; line-height: 1.5; }
+.dc-login { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 10px; background: #5865f2 !important; color: #fff !important; }
+.dc { display: inline-block; width: 18px; height: 14px; background: currentColor; vertical-align: -2px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 127 96'%3E%3Cpath d='M107.7 8.1A105 105 0 0 0 81.5 0a72 72 0 0 0-3.4 6.8 97.7 97.7 0 0 0-29.1 0A72 72 0 0 0 45.6 0a105.9 105.9 0 0 0-26.2 8.1C2.8 32.7-1.7 56.6.5 80.2A105.7 105.7 0 0 0 32.7 96a77.7 77.7 0 0 0 6.9-11.1 68.4 68.4 0 0 1-10.9-5.2c.9-.7 1.8-1.4 2.6-2.1a75.6 75.6 0 0 0 64.3 0c.9.7 1.7 1.4 2.6 2.1a68.7 68.7 0 0 1-10.9 5.2A77 77 0 0 0 94.2 96a105.2 105.2 0 0 0 32.2-15.8c2.6-27.4-4.5-51.1-18.7-72.1ZM42.5 65.7c-6.3 0-11.4-5.7-11.4-12.8S36.1 40 42.5 40s11.5 5.8 11.4 12.9-5 12.8-11.4 12.8Zm42.2 0c-6.3 0-11.4-5.7-11.4-12.8S78.3 40 84.7 40s11.5 5.8 11.4 12.9-5 12.8-11.4 12.8Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 127 96'%3E%3Cpath d='M107.7 8.1A105 105 0 0 0 81.5 0a72 72 0 0 0-3.4 6.8 97.7 97.7 0 0 0-29.1 0A72 72 0 0 0 45.6 0a105.9 105.9 0 0 0-26.2 8.1C2.8 32.7-1.7 56.6.5 80.2A105.7 105.7 0 0 0 32.7 96a77.7 77.7 0 0 0 6.9-11.1 68.4 68.4 0 0 1-10.9-5.2c.9-.7 1.8-1.4 2.6-2.1a75.6 75.6 0 0 0 64.3 0c.9.7 1.7 1.4 2.6 2.1a68.7 68.7 0 0 1-10.9 5.2A77 77 0 0 0 94.2 96a105.2 105.2 0 0 0 32.2-15.8c2.6-27.4-4.5-51.1-18.7-72.1ZM42.5 65.7c-6.3 0-11.4-5.7-11.4-12.8S36.1 40 42.5 40s11.5 5.8 11.4 12.9-5 12.8-11.4 12.8Zm42.2 0c-6.3 0-11.4-5.7-11.4-12.8S78.3 40 84.7 40s11.5 5.8 11.4 12.9-5 12.8-11.4 12.8Z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.nick-who .dc { color: #5865f2; }

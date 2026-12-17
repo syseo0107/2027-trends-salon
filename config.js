@@ -17,7 +17,9 @@ export const CONFIG = {
   // 답변 저장소 (디스코드 닉네임으로 이어 쓰기). 둘 다 비어 있으면 이 기기에만 저장합니다.
   //   firebaseURL: Firebase Realtime Database 주소 (예: 'https://xxx-default-rtdb.asia-southeast1.firebasedatabase.app')
   //   jsonblobIndex: jsonblob.com 색인 blob id
-  answers: { firebaseURL: '', jsonblobIndex: '' },
+  // 디스코드 로그인: 살롱 서버(guildId)의 닉네임으로 답을 저장합니다. clientId는 디스코드 개발자 포털의 앱 ID.
+  discord: { clientId: '1582934095741067437', guildId: '1222453526727233536' },
+  answers: { firebaseURL: 'https://trends-salon-2027-default-rtdb.asia-southeast1.firebasedatabase.app', jsonblobIndex: '' },
   // firebase: {
   //   apiKey: '...',
   //   authDomain: '...firebaseapp.com',

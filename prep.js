@@ -184,4 +184,4 @@ const io = new IntersectionObserver((ents) => ents.forEach((en) => {
 document.querySelectorAll('.sec').forEach((el) => io.observe(el));
 
 // 주소에 #섹션이 있으면 그려진 뒤 그 위치로 이동
-if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+try { if (/^#[\w-]+$/.test(location.hash)) document.querySelector(location.hash)?.scrollIntoView(); } catch {}
