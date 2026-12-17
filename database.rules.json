@@ -2,18 +2,19 @@
   "rules": {
     ".read": false,
     ".write": false,
-    "rooms": {
+    "answers": {
+      "$nick": {
+        ".read": true,
+        ".write": true,
+        ".validate": "newData.child('answers').exists() && newData.child('nick').isString() && newData.child('nick').val().length <= 40",
+        "answers": { "$id": { ".validate": "newData.isString() && newData.val().length <= 2000" } }
+      }
+    },
+    "live": {
       "$room": {
-        "slide": {
-          ".read": true,
-          ".write": "newData.parent().child('auth').child('여기에_발표자_비밀번호').val() === now",
-          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 200"
-        },
-        "auth": {
-          "$key": {
-            ".write": "$key === '여기에_발표자_비밀번호' && newData.val() === now"
-          }
-        }
+        ".read": true,
+        ".write": true,
+        ".validate": "newData.child('i').isNumber() && newData.child('i').val() >= 0 && newData.child('i').val() < 200 && newData.child('t').isNumber()"
       }
     }
   }

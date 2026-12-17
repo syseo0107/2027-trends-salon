@@ -1,11 +1,12 @@
 // 발표자 → 참석자 슬라이드 동기화
 // 1) 같은 브라우저 탭끼리: BroadcastChannel (항상 켜짐, 오프라인 테스트용)
-// 2) 기기 사이: Firebase Realtime Database(설정 시) 또는 ntfy.sh(기본)
+// 2) 기기 사이: Firebase Realtime Database REST(answers.firebaseURL, 기본) · Firebase SDK(firebase 설정) · ntfy.sh(예비)
 import { CONFIG } from './config.js';
 
 const params = new URLSearchParams(location.search);
 export const ROOM = String(params.get('room') || CONFIG.room).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64) || 'tk27';
-export const BACKEND = CONFIG.firebase && CONFIG.firebase.databaseURL ? 'firebase' : 'ntfy';
+const RTDB = String(CONFIG.answers?.firebaseURL || '').replace(/\/$/, '');
+export const BACKEND = CONFIG.firebase && CONFIG.firebase.databaseURL ? 'firebase' : RTDB ? 'rtdb' : 'ntfy';
 
 const bc = 'BroadcastChannel' in window ? new BroadcastChannel(`tk27:${ROOM}`) : null;
 
@@ -46,6 +47,33 @@ async function ntfyPublish(i) {
   if (!res.ok) throw new Error(`ntfy ${res.status}`);
 }
 
+/* ───────── Firebase REST (live/<room>) ───────── */
+// 참석자는 EventSource로 실시간 구독하고, 발표자는 PUT으로 현재 슬라이드를 씁니다.
+function rtdbSubscribe(onSlide, onStatus) {
+  const es = new EventSource(`${RTDB}/live/${ROOM}.json`);
+  es.onopen = () => onStatus(true);
+  es.onerror = () => onStatus(false);
+  const handle = (e) => {
+    try {
+      const { path, data } = JSON.parse(e.data);
+      const i = path === '/' ? data?.i : path === '/i' ? data : undefined;
+      if (isIndex(i)) onSlide(i);
+    } catch { /* keep-alive 등은 무시 */ }
+  };
+  es.addEventListener('put', handle);
+  es.addEventListener('patch', handle);
+  return () => es.close();
+}
+
+async function rtdbPublish(i) {
+  const res = await fetch(`${RTDB}/live/${ROOM}.json`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ i, t: { '.sv': 'timestamp' } }),
+  });
+  if (!res.ok) throw new Error(`rtdb ${res.status}`);
+}
+
 /* ───────── Firebase ───────── */
 const FB_VER = '10.12.2';
 let fbPromise = null;
@@ -79,7 +107,9 @@ async function firebasePublish(i, pin) {
 // 참석자: 발표자의 현재 슬라이드를 구독
 export function subscribe(onSlide, onStatus = () => {}) {
   if (bc) bc.onmessage = (e) => isIndex(e.data?.i) && onSlide(e.data.i);
-  return BACKEND === 'firebase' ? firebaseSubscribe(onSlide, onStatus) : ntfySubscribe(onSlide, onStatus);
+  if (BACKEND === 'firebase') return firebaseSubscribe(onSlide, onStatus);
+  if (BACKEND === 'rtdb') return rtdbSubscribe(onSlide, onStatus);
+  return ntfySubscribe(onSlide, onStatus);
 }
 
 // 발표자: 현재 슬라이드를 알림 (연속 입력은 묶어서 마지막 값만 전송)
@@ -90,6 +120,7 @@ export function publish(i, { pin, onResult = () => {} } = {}) {
   timer = setTimeout(async () => {
     try {
       if (BACKEND === 'firebase') await firebasePublish(i, pin);
+      else if (BACKEND === 'rtdb') await rtdbPublish(i);
       else await ntfyPublish(i);
       onResult(true);
     } catch (err) {

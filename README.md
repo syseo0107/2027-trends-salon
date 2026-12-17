@@ -54,20 +54,15 @@ python3 -m http.server 5173
 
 `.claude/` 폴더는 로컬 미리 보기 설정이라 올리지 않아도 됩니다.
 
-## 동기화 방식
+## 동기화 · 답변 저장
 
-기본은 **ntfy.sh** (가입 없는 공개 중계 서버)입니다. 바로 동작하지만 알아 둘 점이 있습니다.
-
-- 한 공인 IP에서 동시 접속이 30개로 제한됩니다. 강의장 와이파이로 30명 넘게 접속한다면 참석자에게 LTE/5G 사용을 안내하거나 Firebase로 바꾸세요.
-- room 이름을 아는 사람은 누구나 슬라이드 번호를 보낼 수 있습니다. 발표마다 `config.js`의 `room`을 바꾸거나 `host.html?room=새이름` 으로 열면 QR에도 그 room이 들어갑니다.
-- 보내는 내용은 슬라이드 번호뿐입니다.
-
-### Firebase로 바꾸기 (인원 많을 때 · 발표자 비밀번호 필요할 때)
-
-1. https://console.firebase.google.com 에서 프로젝트 생성 → **Realtime Database** 만들기
-2. 프로젝트 설정 → 웹 앱 추가 → 나오는 설정값을 `config.js`의 `firebase`에 붙여 넣기 (`databaseURL` 필수)
-3. `database.rules.json`의 `여기에_발표자_비밀번호` 두 곳을 원하는 비밀번호(영문·숫자)로 바꾼 뒤, 콘솔의 Realtime Database → 규칙 탭에 붙여 넣고 게시
-4. `host.html`을 열면 비밀번호를 한 번 묻습니다. 참석자는 읽기만 할 수 있습니다.
+- **슬라이드 동기화:** Firebase Realtime Database(`trends-salon-2027`, 싱가포르, 무료 Spark)의 `live/<room>`에 발표자가 현재 슬라이드 번호를 쓰고, 참석자 화면이 실시간으로 받습니다. 무료 플랜은 동시 접속 100개까지입니다.
+  - room 이름을 아는 사람은 누구나 슬라이드 번호를 바꿀 수 있습니다. 발표마다 `config.js`의 `room`을 바꾸거나 `host.html?room=새이름`으로 열면 QR에도 그 room이 들어갑니다.
+  - 예전에 쓰던 ntfy.sh는 2026년 12월부터 웹 페이지 요청을 막아 예비용으로만 남겨 두었습니다.
+- **답변 저장:** 참석자가 **디스코드로 로그인**하면 살롱 디스코드 서버(`discord.guildId`)에서 쓰는 닉네임을 가져와, `answers/<디스코드 사용자 ID>`에 답을 저장합니다. 사전 안내 페이지에서 적은 답이 당일 QR 화면에 그대로 이어집니다.
+  - 디스코드 앱: 「2027 트렌드 살롱」(`discord.clientId`). 개발자 포털 OAuth2 → Redirects에 배포 주소(`/`, `/prep.html`)와 `http://localhost:5173/`, `/prep.html`이 등록돼 있어야 합니다.
+  - 서버가 없어 데이터베이스가 로그인을 직접 확인하지는 못합니다. 디스코드 ID를 아는 사람이 API로 직접 쓰는 것까지 막으려면 서버 함수(Blaze 요금제)가 필요합니다.
+- **보안 규칙:** `database.rules.json`과 같은 내용이 Firebase 콘솔 → Realtime Database → 규칙에 게시돼 있습니다. 전체 목록 읽기는 막혀 있고, 답변은 한 칸 2000자까지입니다.
 
 ## 내용 출처
 
