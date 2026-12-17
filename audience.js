@@ -110,6 +110,7 @@ function show(i, { scroll = true } = {}) {
     $('page').classList.add('enter');
     if (scroll) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   }
+  sessionStorage.setItem('tk27:view', String(view)); // 디스코드 로그인에서 돌아왔을 때 같은 슬라이드로
   $('counter').textContent = `${view + 1} / ${SLIDES.length}`;
   $('prev').disabled = view === 0;
   $('next').disabled = view === LAST;
@@ -204,4 +205,4 @@ subscribe(
   }
 );
 
-show(0);
+show(Number(sessionStorage.getItem('tk27:view')) || 0);
