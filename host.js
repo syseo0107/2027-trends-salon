@@ -11,7 +11,10 @@ const br = (s = '') => s.replace(/\n/g, '<br>');
 const URL_AUD = audienceUrl();
 const QR = qrSvg(URL_AUD);
 
-let index = Math.min(LAST, Math.max(0, parseInt(localStorage.getItem(KEY), 10) || 0));
+// 주소의 ?p=번호(1부터)가 있으면 그 슬라이드로, 없으면 마지막으로 보던 슬라이드로 시작
+const pageParam = parseInt(new URLSearchParams(location.search).get('p'), 10);
+const startIndex = pageParam >= 1 ? pageParam - 1 : parseInt(localStorage.getItem(KEY), 10) || 0;
+let index = Math.min(LAST, Math.max(0, startIndex));
 let syncOk = null;
 
 // Firebase 모드일 때만 발표자 비밀번호(PIN)를 묻습니다
@@ -159,8 +162,15 @@ function chrome() {
 }
 
 /* ───────── 렌더 & 이동 ───────── */
+function syncPageParam() {
+  const u = new URL(location.href);
+  u.searchParams.set('p', index + 1);
+  history.replaceState(null, '', u);
+}
+
 function render() {
   const s = SLIDES[index];
+  syncPageParam();
   stage.className = `stage t-${s.type}`;
   stage.innerHTML = T[s.type](s) + chrome();
   $('noteText').textContent = s.note || '노트 없음';
