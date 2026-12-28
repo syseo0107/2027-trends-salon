@@ -56,6 +56,9 @@ body {
 .qr-cta { font-size: 18.02px; font-weight: 700; margin-top: 15.77px; }
 .qr-link { font-size: 12.95px; color: var(--mute); margin-top: 5.63px; word-break: break-all; }
 
+.qr-box { cursor: zoom-in; }
+.qr-overlay { cursor: zoom-out; }
+
 /* 모서리 QR */
 .corner-qr { position: absolute; right: 27.03px; bottom: 36.04px; width: 83.35px; text-align: center; cursor: zoom-in; }
 .corner-qr svg { background: #fff; border-radius: 6.76px; padding: 3.94px; }
@@ -107,6 +110,25 @@ body {
 .sync.bad { color: var(--accent); }
 .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3.94px; background: var(--ink-2); }
 .progress i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+
+/* 이전 · 다음 버튼: 가로 화면은 양옆, 세로 화면은 슬라이드 아래 */
+.nav { position: fixed; top: 50%; z-index: 5; width: 44px; height: 44px; width: clamp(36px, 3.75vw, 64px); height: clamp(36px, 3.75vw, 64px); transform: translateY(-50%); display: grid; place-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; background: rgba(28,30,35,.85); color: var(--paper); cursor: pointer; transition: background .2s, opacity .2s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.nav svg { width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nav.prev { left: 1vw; }
+.nav.next { right: 1vw; }
+.nav:active { background: var(--accent); }
+.nav:disabled { opacity: .25; cursor: default; background: rgba(28,30,35,.85); }
+.nav:focus-visible, .corner-qr:focus-visible, .qr-box:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (hover: hover) { .nav:not(:disabled):hover { background: var(--accent); } }
+@media (pointer: coarse) {
+  .nav { width: 48px; height: 48px; }
+  .corner-qr::before { content: ''; position: absolute; top: -70px; left: -70px; right: -27px; bottom: -36px; }
+}
+@media (orientation: portrait) {
+  .nav { top: calc(50% + 28.125vw + 24px); width: 60px; height: 60px; transform: none; }
+  .nav.prev { left: calc(50% - 76px); }
+  .nav.next { right: calc(50% - 76px); }
+}
 
 /* 큰 QR */
 .overlay { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(8, 8, 10, .94); display: grid; place-content: center; text-align: center; z-index: 10; }

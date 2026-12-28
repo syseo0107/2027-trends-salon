@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex" />
   <title>트렌드 코리아 2027 · 발표자 화면</title>
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="host.css?v=2" />
+  <link rel="stylesheet" href="host.css?v=3" />
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
 <body>
@@ -14,10 +14,17 @@
     <section class="stage" id="stage" aria-live="polite"></section>
   </main>
 
+  <button class="nav prev" id="prevBtn" type="button" aria-label="이전 슬라이드">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+  </button>
+  <button class="nav next" id="nextBtn" type="button" aria-label="다음 슬라이드">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+  </button>
+
   <div class="overlay qr-overlay" id="qrOverlay" hidden>
     <div class="qr-big" id="qrBig"></div>
     <p class="qr-url" id="qrUrl"></p>
-    <p class="hint">Q 또는 Esc로 닫기</p>
+    <p class="hint" id="qrHint">화면을 누르거나 Q, Esc로 닫기</p>
   </div>
 
   <aside class="notes" id="notes" hidden>
@@ -30,6 +37,6 @@
     → / Space 다음 · ← 이전 · Q 큰 QR · N 노트 · F 전체화면 · ? 도움말
   </div>
 
-  <script type="module" src="host.js?v=3"></script>
+  <script type="module" src="host.js?v=4"></script>
 </body>
 </html>

@@ -26,7 +26,7 @@ if (BACKEND === 'firebase' && !pin) {
 
 /* ───────── 슬라이드 템플릿 ───────── */
 const corner = () => `
-  <div class="corner-qr" title="Q: 크게 보기">
+  <div class="corner-qr" role="button" tabindex="0" aria-label="QR 크게 보기" title="QR 크게 보기 (Q)">
     ${QR}
     <span>참석자 화면</span>
   </div>`;
@@ -41,7 +41,7 @@ const T = {
         <p class="cover-books">${s.books.map((b) => `<span>${b}</span>`).join('')}</p>
       </div>
       <div class="cover-qr">
-        <div class="qr-box">${QR}</div>
+        <div class="qr-box" role="button" tabindex="0" aria-label="QR 크게 보기" title="QR 크게 보기 (Q)">${QR}</div>
         <p class="qr-cta">QR을 찍고 휴대폰으로 따라오세요</p>
         <p class="qr-link">${shortUrl(URL_AUD)}</p>
       </div>
@@ -143,7 +143,7 @@ const T = {
         <p class="cover-book">${META.title} · ${META.slogan}</p>
       </div>
       <div class="cover-qr">
-        <div class="qr-box">${QR}</div>
+        <div class="qr-box" role="button" tabindex="0" aria-label="QR 크게 보기" title="QR 크게 보기 (Q)">${QR}</div>
         <p class="qr-cta">요약·사례·링크는 휴대폰에서 다시 보기</p>
         <p class="qr-link">${shortUrl(URL_AUD)}</p>
       </div>
@@ -171,6 +171,8 @@ function syncPageParam() {
 function render() {
   const s = SLIDES[index];
   syncPageParam();
+  $('prevBtn').disabled = index === 0;
+  $('nextBtn').disabled = index === LAST;
   stage.className = `stage t-${s.type}`;
   stage.innerHTML = T[s.type](s) + chrome();
   $('noteText').textContent = s.note || '노트 없음';
@@ -205,11 +207,17 @@ function send() {
 }
 
 /* ───────── 입력 ───────── */
+const QR_SEL = '.corner-qr, .qr-box';
 const toggle = (el, force) => (el.hidden = force ?? !el.hidden);
 
 document.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
+  // 버튼·QR에 포커스가 있을 때 Enter/Space는 그 요소를 누른 것으로 처리
+  if (k === 'Enter' || k === ' ') {
+    if (e.target.closest('button')) return;
+    if (e.target.closest(QR_SEL)) { e.preventDefault(); return toggle($('qrOverlay'), false); }
+  }
   if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); go(index + 1); }
   else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); go(index - 1); }
   else if (k === 'Home') go(0);
@@ -223,10 +231,16 @@ document.addEventListener('keydown', (e) => {
 
 // 화면 클릭: 오른쪽 2/3는 다음, 왼쪽 1/3은 이전 (클리커가 없을 때)
 stage.addEventListener('click', (e) => {
-  if (e.target.closest('.corner-qr')) return toggle($('qrOverlay'), false);
+  if (e.target.closest(QR_SEL)) return toggle($('qrOverlay'), false);
   const r = stage.getBoundingClientRect();
   go(index + (e.clientX - r.left < r.width / 3 ? -1 : 1));
 });
+for (const [id, step] of [['prevBtn', -1], ['nextBtn', 1]]) {
+  $(id).addEventListener('click', (e) => {
+    go(index + step);
+    if (e.detail) e.currentTarget.blur(); // 마우스·터치로 누른 뒤에는 Space가 다시 '다음'으로 동작
+  });
+}
 $('qrOverlay').addEventListener('click', () => toggle($('qrOverlay'), true));
 
 /* ───────── 화면 맞춤 ───────── */
@@ -238,7 +252,8 @@ window.addEventListener('resize', fit);
 /* ───────── 시작 ───────── */
 fit();
 if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
-  $('help').textContent = '오른쪽 탭 다음 · 왼쪽 탭 이전 · 가로로 돌리면 크게 보여요';
+  $('help').textContent = 'QR을 누르면 커져요 · 가로로 돌리면 크게 보여요';
+  $('qrHint').textContent = '화면을 누르면 닫혀요';
 }
 $('qrBig').innerHTML = QR;
 $('qrUrl').textContent = shortUrl(URL_AUD);
