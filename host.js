@@ -219,7 +219,17 @@ stage.addEventListener('click', (e) => {
 });
 $('qrOverlay').addEventListener('click', () => toggle($('qrOverlay'), true));
 
+/* ───────── 화면 맞춤 ───────── */
+function fit() {
+  stage.style.setProperty('--fit', Math.min(window.innerWidth / 1280, window.innerHeight / 720));
+}
+window.addEventListener('resize', fit);
+
 /* ───────── 시작 ───────── */
+fit();
+if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
+  $('help').textContent = '오른쪽 탭 다음 · 왼쪽 탭 이전 · 가로로 돌리면 크게 보여요';
+}
 $('qrBig').innerHTML = QR;
 $('qrUrl').textContent = shortUrl(URL_AUD);
 render();
